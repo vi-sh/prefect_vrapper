@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefect-vrapper"
+version = "0.1.0"
+description = "Enterprise-grade Prefect decorators: notifications, retries, timeouts, and caching for reliable data pipelines"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "vish", email = "vishwagen@gmail.com"}
+]
+maintainers = [
+    {name = "vish", email = "vishwagen@gmail.com"}
+]
+keywords = ["prefect", "timeout", "notifications", "webhook", "alerts", "monitoring", "teams", "decorators", "retry", "cache", "caching", "reliability"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "requests>=2.25.0",
+    "prefect>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+
+[project.urls]
+Homepage = "https://github.com/vi-sh/prefect-vrapper"
+Repository = "https://github.com/vi-sh/prefect-vrapper"
+Documentation = "https://github.com/vi-sh/prefect-vrapper#readme"
+Issues = "https://github.com/vi-sh/prefect-vrapper/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+    "asyncio: mark test as an asyncio test",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
